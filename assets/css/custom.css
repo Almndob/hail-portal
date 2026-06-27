@@ -1,0 +1,294 @@
+/**
+ * Custom CSS Styles
+ * بوابة أمانة حائل الرقمية
+ */
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-slate-100;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-400 rounded;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-500;
+}
+
+/* Navigation */
+.nav-link {
+    @apply text-gray-600 hover:text-primary-700 transition font-medium;
+}
+
+.nav-link.active {
+    @apply text-primary-800 font-semibold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slide-down {
+    animation: slideDown 0.3s ease-out;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Card styles */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+}
+
+/* Status badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Loading spinner */
+.spinner {
+    @apply border-2 border-gray-100 border-t-primary-800 rounded-full w-5 h-5;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Custom focus states */
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    @apply ring-2 ring-primary-500;
+}
+
+/* Responsive tables */
+@media (max-width: 768px) {
+    .table-responsive {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .shadow-lg,
+    .shadow-xl,
+    .shadow-sm {
+        box-shadow: none !important;
+    }
+}
+
+/* RTL fixes */
+[dir="rtl"] .ml-auto { margin-right: auto; margin-left: 0; }
+[dir="rtl"] .mr-auto { margin-left: auto; margin-right: 0; }
+
+/* Custom selection */
+::selection {
+    @apply bg-primary-500 text-white;
+}
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Toast notification animation */
+.toast-enter {
+    animation: slideDown 0.3s ease-out;
+}
+
+.toast-leave {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+/* Gradient text */
+.gradient-text {
+    @apply bg-gradient-to-br from-primary-800 to-primary-500;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Sidebar styles */
+.sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg transition;
+}
+
+.sidebar-link:hover {
+    @apply bg-gray-800;
+}
+
+.sidebar-link.active {
+    @apply bg-gray-800 border-r-4 border-primary-600;
+}
+
+/* Mobile menu transition */
+.mobile-menu {
+    transition: transform 0.3s ease;
+}
+
+.mobile-menu.active {
+    transform: translateX(0);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+/* Timeline styles */
+.timeline-item {
+    position: relative;
+    padding-right: 2rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    right: 0.5rem;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    @apply bg-gray-200;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    @apply bg-primary-600;
+    border: 2px solid white;
+}
+
+/* Service card image */
+.service-image {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Search box styling */
+.search-box input {
+    border: none;
+    outline: none;
+}
+
+.search-box input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* Form validation states */
+.is-invalid {
+    @apply border-red-500 !important;
+}
+
+.is-valid {
+    @apply border-green-500 !important;
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* Badge pulse animation */
+.badge-pulse {
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
